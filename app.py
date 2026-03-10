@@ -319,10 +319,12 @@ def api_export():
 
 
 if __name__ == '__main__':
+    import os
+    port = int(os.environ.get('PORT', 5000))
     print("=" * 60)
     print("城市补贴周边省份筛选工具 - Web版")
     print("=" * 60)
     print("服务启动成功！")
-    print("请在浏览器中访问: http://127.0.0.1:5000")
+    print(f"请在浏览器中访问: http://127.0.0.1:{port}")
     print("=" * 60)
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=port)
